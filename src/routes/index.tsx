@@ -180,7 +180,12 @@ function Index() {
             </a>
           ))}
           <span className="text-ink-faint">|</span>
-          <span className="text-ink-muted">oscarenghag@gmail.com</span>
+          <a
+            href="mailto:oscarenghag@gmail.com"
+            className="text-ink-muted underline decoration-dotted underline-offset-4 hover:text-accent-ink"
+          >
+            oscarenghag@gmail.com
+          </a>
         </nav>
       </header>
 

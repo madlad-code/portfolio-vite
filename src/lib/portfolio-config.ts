@@ -27,25 +27,50 @@ export interface ProjectOverride {
 }
 
 export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
-  "formula_student_simulation": {
+  "tender-scan": {
+    title: "tender-scan",
+    status: "active",
+    featured: true,
+    stack: ["Python", "SQLite", "Docker", "TED API"],
+    blurb:
+      "Bevakar och analyserar svenska offentliga upphandlingar via TED:s öppna API. Byggt för att ge små leverantörer beslutsunderlag om ramavtal — takvolymer mot faktiska avrop.",
+  },
+  "FS-Lap-Simulation": {
+    title: "FS Lap Simulation",
     status: "building",
     featured: true,
+    stack: ["Python", "NumPy", "Fysiksimulering"],
+    blurb:
+      "Varvtidssimulator för Formula Student: quasi-steady-state-lösare som visar hur vikt, aerodynamik och effekt påverkar varvtiden — känslighetsanalys för konceptbeslut.",
   },
   "option_pricing": {
     status: "building",
     featured: true,
+    stack: ["Python", "Black-Scholes", "Monte Carlo"],
+    blurb:
+      "Optionsprissättning med Black-Scholes, binomialträd och Monte Carlo — testad mot riktiga marknadspriser och implied volatility ur faktiska optionskedjor.",
+  },
+  "noda_turbo": {
+    title: "Noda Copilot",
+    status: "building",
+    featured: true,
+    stack: ["TypeScript", "GraphQL", "Python", "LLM"],
+    blurb:
+      "Realtidsdashboard och AI-copilot för fjärrvärmedata, byggd under praktik på NODA Intelligent Systems. Fullstack: ingestion, GraphQL-API, Next.js och RAG-baserad LLM-tjänst.",
   },
   "trailing_stop_loss": {
-    status: "active",
+    status: "building",
+    featured: false,
+    blurb:
+      "Kvantitativ studie: förändrar trailing stop-exits utfallsfördelningen när entryn är ren slump?",
+  },
+  "gmailsummarize": {
+    status: "concept",
     featured: false,
   },
-  "Worker-Simulation": {
-    status: "coursework",
-  },
-  "risc-v-pipeline": {
-    status: "coursework",
-    featured: true,
-  },
+  "Worker-Simulation": { hidden: true },
+  "equally_weighted_index": { hidden: true },
+  "PORSCHE911": { hidden: true },
   "portfolio-gatsby": { hidden: true },
   "portfolio-vite": { hidden: true },
   "madlad-code": { hidden: true },

@@ -1,9 +1,11 @@
 import {
-  GITHUB_USERNAME,
   PROJECT_OVERRIDES,
   MANUAL_PROJECTS,
   type ProjectStatus,
 } from "./portfolio-config";
+// Statisk snapshot genererad vid byggtid av scripts/fetch-github-data.mjs.
+// Inga API-anrop från besökarens webbläsare → ingen rate limit, fungerar utan JS-nät.
+import snapshot from "@/generated/github-data.json";
 
 export interface Project {
   id: string;
@@ -31,7 +33,9 @@ interface GhRepo {
   archived: boolean;
 }
 
-// Härled projektstatus (building, active, etc.) baserat på GitHub-metadata eller senaste push
+// Status utan override: arkiverat repo → archived, nyligen pushat → active, annars finished.
+// Kuraterade statusar sätts i PROJECT_OVERRIDES — heuristiken här är medvetet försiktig
+// så att tomma repos inte råkar lyftas fram som pågående arbete.
 function deriveStatus(repo: GhRepo): ProjectStatus {
   const topic = repo.topics?.find((t) => t.startsWith("status-"));
   if (topic) {
@@ -39,36 +43,25 @@ function deriveStatus(repo: GhRepo): ProjectStatus {
     if (["building", "active", "coursework", "concept", "finished", "archived"].includes(s)) return s;
   }
   if (repo.archived) return "archived";
-  
-  // Om ingen explicit status finns, använd tid sedan senaste push för att gissa status
   const days = (Date.now() - new Date(repo.pushed_at).getTime()) / (1000 * 60 * 60 * 24);
-  if (days < 30) return "building"; // Aktiv utveckling senast 30 dagarna
-  if (days < 180) return "active";  // Underhållet men inte nyligen uppdaterat
-  return "finished";
+  return days < 30 ? "active" : "finished";
 }
 
 export async function fetchProjects(): Promise<Project[]> {
-  // Hämta alla publika repositories för användaren
-  const res = await fetch(
-    `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-    { headers: { Accept: "application/vnd.github+json" } },
-  );
-  if (!res.ok) throw new Error(`GitHub ${res.status}`);
-  const repos: GhRepo[] = await res.json();
+  const repos = snapshot.repos as GhRepo[];
 
   const ghProjects: Project[] = [];
   for (const r of repos) {
-    if (r.fork) continue; // Hoppa över forkade repon
+    if (r.fork) continue;
     const ov = PROJECT_OVERRIDES[r.name] ?? {};
     if (ov.hidden) continue;
-    
-    // Kombinera språk och topics för att skapa en "tech stack"-lista
+
     const stack =
       ov.stack ??
       ([r.language, ...(r.topics ?? []).filter((t) => !t.startsWith("status-"))]
         .filter(Boolean)
         .slice(0, 4) as string[]);
-    
+
     ghProjects.push({
       id: `gh-${r.id}`,
       title: ov.title ?? r.name,
@@ -97,15 +90,12 @@ export async function fetchProjects(): Promise<Project[]> {
   return [...manual, ...ghProjects];
 }
 
-// --- Contribution graph (via jogruber proxy) ---
+// --- Aktivitetsgraf (från byggtids-snapshoten, ingen tredjepartsproxy vid körning) ---
 export interface ContribDay { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 export interface ContribData { total: number; days: ContribDay[] }
 
 export async function fetchContributions(): Promise<ContribData> {
-  const res = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`,
-  );
-  if (!res.ok) throw new Error(`Contrib ${res.status}`);
-  const json = await res.json();
-  return { total: json.total?.lastYear ?? 0, days: json.contributions ?? [] };
+  const c = snapshot.contributions as ContribData | null;
+  if (!c) throw new Error("aktivitetsdata saknas i snapshot");
+  return c;
 }
