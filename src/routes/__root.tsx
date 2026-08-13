@@ -72,14 +72,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Oscar Enghag — Datateknik, LTH" },
+      {
+        name: "description",
+        content:
+          "Civilingenjörsstudent i datateknik vid LTH. Projekt inom nätverk, kryptering, simulering, kvantfinans och elektronik.",
+      },
+      { name: "author", content: "Oscar Enghag" },
+      { property: "og:title", content: "Oscar Enghag — Datateknik, LTH" },
+      {
+        property: "og:description",
+        content:
+          "Projekt inom nätverk, kryptering, simulering, kvantfinans och elektronik.",
+      },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://oscarenghag.netlify.app" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
