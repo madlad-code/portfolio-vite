@@ -1,15 +1,51 @@
 {
-  "fetchedAt": "2026-08-13T20:36:53.296Z",
+  "fetchedAt": "2026-08-14T07:56:16.345Z",
   "repos": [
     {
-      "id": 1330960896,
-      "name": "tender-scan",
-      "html_url": "https://github.com/madlad-code/tender-scan",
+      "id": 1333938532,
+      "name": "algoritmer",
+      "html_url": "https://github.com/madlad-code/algoritmer",
       "description": null,
       "language": "Python",
       "topics": [],
       "stargazers_count": 0,
-      "pushed_at": "2026-08-12T22:17:16Z",
+      "pushed_at": "2026-08-14T07:55:56Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1333938179,
+      "name": "hardvarulabb",
+      "html_url": "https://github.com/madlad-code/hardvarulabb",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-08-14T07:55:54Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1333937971,
+      "name": "kuvert",
+      "html_url": "https://github.com/madlad-code/kuvert",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-08-14T07:55:52Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1333937661,
+      "name": "natvakt",
+      "html_url": "https://github.com/madlad-code/natvakt",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-08-14T07:55:49Z",
       "fork": false,
       "archived": false
     },
@@ -22,6 +58,70 @@
       "topics": [],
       "stargazers_count": 0,
       "pushed_at": "2026-06-07T08:44:36Z",
+      "fork": false,
+      "archived": true
+    },
+    {
+      "id": 961592646,
+      "name": "equally_weighted_index",
+      "html_url": "https://github.com/madlad-code/equally_weighted_index",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-05-17T11:15:02Z",
+      "fork": false,
+      "archived": true
+    },
+    {
+      "id": 954013361,
+      "name": "Worker-Simulation",
+      "html_url": "https://github.com/madlad-code/Worker-Simulation",
+      "description": "Uppgiften syftar till att, med utgångspunkt från en given design och tidigare arbete i SimSims, utveckla ett större Python-projekt med kompletta klasser för transitioner, platser (stack/kö) och resurser i ett dynamiskt nätverk, med utökningar som GUI, analytics, adaptiva nätverk och multitrådad simulering.",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-05-17T11:40:32Z",
+      "fork": false,
+      "archived": true
+    },
+    {
+      "id": 1241022551,
+      "name": "FS-Lap-Simulation",
+      "html_url": "https://github.com/madlad-code/FS-Lap-Simulation",
+      "description": "Varvtidssimulator för Formula Student som optimerar fordonsdesign via kvasistationär fysik och Pacejka-modeller.   Möjliggör blixtsnabb känslighetsanalys av parametrar som vikt, aerodynamik och effekt.",
+      "language": "Python",
+      "topics": [
+        "f1",
+        "motor-vehicles",
+        "simulation-framework"
+      ],
+      "stargazers_count": 1,
+      "pushed_at": "2026-08-14T07:44:04Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1039973167,
+      "name": "noda_turbo",
+      "html_url": "https://github.com/madlad-code/noda_turbo",
+      "description": "Project from NODA from the summer of 2025, ",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 1,
+      "pushed_at": "2026-08-14T07:20:07Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1240923953,
+      "name": "madlad-code",
+      "html_url": "https://github.com/madlad-code/madlad-code",
+      "description": null,
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-08-14T07:15:16Z",
       "fork": false,
       "archived": false
     },
@@ -36,19 +136,31 @@
         "quantitative-finance"
       ],
       "stargazers_count": 0,
-      "pushed_at": "2026-05-18T22:22:29Z",
+      "pushed_at": "2026-08-14T05:59:17Z",
       "fork": false,
       "archived": false
     },
     {
-      "id": 1240923953,
-      "name": "madlad-code",
-      "html_url": "https://github.com/madlad-code/madlad-code",
+      "id": 954021076,
+      "name": "option_pricing",
+      "html_url": "https://github.com/madlad-code/option_pricing",
+      "description": "Projektet syftar till att utveckla en modell för prissättning av aktiemarknadens optioner genom att implementera metoder som Black-Scholes och Monte Carlo-simuleringar i Python, där historisk data, volatilitet och riskfri ränta analyseras för att beräkna teoretiska priser och jämföra dem med faktiska marknadspriser.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stargazers_count": 1,
+      "pushed_at": "2026-08-14T05:57:53Z",
+      "fork": false,
+      "archived": false
+    },
+    {
+      "id": 1330960896,
+      "name": "tender-scan",
+      "html_url": "https://github.com/madlad-code/tender-scan",
       "description": null,
-      "language": null,
+      "language": "Python",
       "topics": [],
       "stargazers_count": 0,
-      "pushed_at": "2026-05-18T09:53:12Z",
+      "pushed_at": "2026-08-14T05:45:37Z",
       "fork": false,
       "archived": false
     },
@@ -60,59 +172,7 @@
       "language": "TypeScript",
       "topics": [],
       "stargazers_count": 0,
-      "pushed_at": "2026-05-17T13:33:22Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1241022551,
-      "name": "FS-Lap-Simulation",
-      "html_url": "https://github.com/madlad-code/FS-Lap-Simulation",
-      "description": "Varvtidssimulator för Formula Student som optimerar fordonsdesign via kvasistationär fysik och Pacejka-modeller.   Möjliggör blixtsnabb känslighetsanalys av parametrar som vikt, aerodynamik och effekt.",
-      "language": "Python",
-      "topics": [
-        "f1",
-        "motor-vehicles",
-        "simulation-framework"
-      ],
-      "stargazers_count": 1,
-      "pushed_at": "2026-05-17T13:21:35Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 954013361,
-      "name": "Worker-Simulation",
-      "html_url": "https://github.com/madlad-code/Worker-Simulation",
-      "description": "Uppgiften syftar till att, med utgångspunkt från en given design och tidigare arbete i SimSims, utveckla ett större Python-projekt med kompletta klasser för transitioner, platser (stack/kö) och resurser i ett dynamiskt nätverk, med utökningar som GUI, analytics, adaptiva nätverk och multitrådad simulering.",
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-05-17T11:40:32Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 961592646,
-      "name": "equally_weighted_index",
-      "html_url": "https://github.com/madlad-code/equally_weighted_index",
-      "description": null,
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-05-17T11:15:02Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 954021076,
-      "name": "option_pricing",
-      "html_url": "https://github.com/madlad-code/option_pricing",
-      "description": "Projektet syftar till att utveckla en modell för prissättning av aktiemarknadens optioner genom att implementera metoder som Black-Scholes och Monte Carlo-simuleringar i Python, där historisk data, volatilitet och riskfri ränta analyseras för att beräkna teoretiska priser och jämföra dem med faktiska marknadspriser.",
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 1,
-      "pushed_at": "2026-05-17T11:14:56Z",
+      "pushed_at": "2026-08-13T20:37:21Z",
       "fork": false,
       "archived": false
     },
@@ -124,25 +184,13 @@
       "language": "Python",
       "topics": [],
       "stargazers_count": 0,
-      "pushed_at": "2026-05-17T11:15:03Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "id": 1039973167,
-      "name": "noda_turbo",
-      "html_url": "https://github.com/madlad-code/noda_turbo",
-      "description": "Project from NODA from the summer of 2025, ",
-      "language": "TypeScript",
-      "topics": [],
-      "stargazers_count": 1,
-      "pushed_at": "2026-05-17T10:34:01Z",
+      "pushed_at": "2026-08-14T05:40:59Z",
       "fork": false,
       "archived": false
     }
   ],
   "contributions": {
-    "total": 86,
+    "total": 160,
     "days": [
       {
         "date": "2025-08-10",
@@ -187,7 +235,7 @@
       {
         "date": "2025-08-18",
         "count": 2,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2025-08-19",
@@ -207,7 +255,7 @@
       {
         "date": "2025-08-22",
         "count": 4,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2025-08-23",
@@ -1537,7 +1585,7 @@
       {
         "date": "2026-05-15",
         "count": 5,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-05-16",
@@ -1647,12 +1695,12 @@
       {
         "date": "2026-06-06",
         "count": 3,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-06-07",
         "count": 4,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-06-08",
@@ -1972,7 +2020,7 @@
       {
         "date": "2026-08-10",
         "count": 7,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-08-11",
@@ -1982,12 +2030,17 @@
       {
         "date": "2026-08-12",
         "count": 3,
-        "level": 2
+        "level": 1
       },
       {
         "date": "2026-08-13",
-        "count": 1,
-        "level": 1
+        "count": 17,
+        "level": 4
+      },
+      {
+        "date": "2026-08-14",
+        "count": 58,
+        "level": 4
       }
     ]
   }

@@ -27,6 +27,32 @@ export interface ProjectOverride {
 }
 
 export const PROJECT_OVERRIDES: Record<string, ProjectOverride> = {
+  "natvakt": {
+    status: "active",
+    featured: true,
+    stack: ["Python", "scapy", "FastAPI", "Raspberry Pi"],
+    blurb:
+      "Nätverksmonitor för hemma-LAN, byggd för Raspberry Pi: ARP-scan + passiv lyssning, enhetsdatabas med historik och notis när okänd enhet dyker upp på nätverket.",
+  },
+  "kuvert": {
+    status: "active",
+    featured: true,
+    stack: ["Python", "X25519", "ChaCha20-Poly1305", "mDNS"],
+    blurb:
+      "Krypterad filöverföring mellan egna enheter på LAN — utan moln. Eget protokoll (primitiverna från cryptography, aldrig egna), SAS-verifiering mot MITM och dokumenterad hotmodell.",
+  },
+  "hardvarulabb": {
+    status: "building",
+    stack: ["KiCad", "Elektronik", "I2C", "GitHub Actions"],
+    blurb:
+      "Elektronikdesigner, byggen och mätningar. CI renderar KiCad-scheman automatiskt vid push. Första bygget: strömmätnings-HAT för Raspberry Pi (INA228).",
+  },
+  "algoritmer": {
+    status: "active",
+    stack: ["Python", "Algoritmer", "pytest"],
+    blurb:
+      "Tävlingsprogrammerings- och kurslösningar med tester och komplexitetsanalys per problem.",
+  },
   "tender-scan": {
     title: "tender-scan",
     status: "active",
