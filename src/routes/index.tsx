@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { fetchProjects, fetchContributions, type Project } from "@/lib/github";
+import { fetchProjects, fetchContributions, snapshotFetchedAt, type Project } from "@/lib/github";
 import { GITHUB_USERNAME } from "@/lib/portfolio-config";
 
 export const Route = createFileRoute("/")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Oscar Enghag — Civ.ing. Datateknik LTH. FPGA, RISC-V, formula student simulation.",
+          "Oscar Enghag — Civ.ing. Datateknik LTH. RISC-V & FPGA, nätverk & kryptering, simulering och elektronik.",
       },
     ],
   }),
@@ -166,12 +166,16 @@ function Index() {
         <h1 className="text-2xl font-bold tracking-wider text-accent-ink">OSCAR ENGHAG</h1>
         <p className="mt-3 text-ink-muted">
           Civ.ing. Datateknik · LTH <span className="text-ink-faint">|</span>{" "}
-          Lågnivå & Högprecisionsteknik <span className="text-ink-faint">|</span>{" "}
-          Quant & Systems Engineering <span className="text-ink-faint">|</span>{" "}
+          RISC-V & FPGA <span className="text-ink-faint">|</span>{" "}
+          Nätverk & Kryptering <span className="text-ink-faint">|</span>{" "}
           Lund, SE
         </p>
         <p className="mt-4 max-w-2xl text-[13px] text-ink-muted">
-          Jag studerar datateknik vid LTH och drivs av en kombination av hög arbetsmoral och en genuin nyfikenhet för teknik. Mitt fokus ligger på SystemVerilog och kvantitativ finans, med en särskild fascination för fordon och storskaliga komplexa system. Jag trivs bäst i team där jag får bidra till gemensamma mål och ständigt utveckla min kompetens inom avancerad teknik.
+          Jag studerar datateknik vid LTH och har bakgrund som elektricitetsmekaniker i
+          Försvarsmakten. Jag bygger helst saker som löser problem jag själv stött på:
+          en nätverksmonitor för hemma-LAN, krypterad filöverföring mellan egna enheter,
+          ett bevakningsverktyg för offentliga upphandlingar. Just nu: RISC-V och FPGA i
+          kurserna, elektronikdesign i KiCad, och en Raspberry Pi som får jobba dygnet runt.
         </p>
         <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-accent-ink items-center">
           {LINKS.map((l) => (
@@ -193,7 +197,7 @@ function Index() {
       <div className="mt-4"><ContribGraph /></div>
 
       <SectionHeader n="02" title="AKTIVA PROJEKT" />
-      <p className="mt-3 text-[13px] text-ink-muted">Här poängteras hur mina pågående projekt bygger djup expertis inom kritiska områden.</p>
+      <p className="mt-3 text-[13px] text-ink-muted">Utvalda projekt — vart och ett löser ett problem jag själv stött på.</p>
       <div className="mt-4">
         {projectsQ.isLoading && <div className="text-xs text-ink-faint">$ hämtar projekt…</div>}
         {projectsQ.isError && (
@@ -205,15 +209,16 @@ function Index() {
       </div>
 
       <SectionHeader n="03" title="ÖVRIGA REPOS" />
-      <p className="mt-3 text-[13px] text-ink-muted">Live från <code>github.com/{GITHUB_USERNAME}</code> — sorterat efter senaste aktivitet.</p>
+      <p className="mt-3 text-[13px] text-ink-muted">Från <code>github.com/{GITHUB_USERNAME}</code> — sorterat efter senaste aktivitet, uppdateras vid varje bygge.</p>
       <div className="mt-4"><CardGrid items={others} /></div>
 
       <SectionHeader n="04" title="STACK" />
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {[
-          { k: "Hårdvara", v: "SystemVerilog · FPGA (Cyclone V) · RISC-V RV32I · Quartus" },
-          { k: "Quant", v: "Python · NumPy · SciPy · options pricing · backtesting · Monte Carlo" },
-          { k: "Web", v: "TypeScript · React · Gatsby · Netlify" },
+          { k: "Hårdvara", v: "SystemVerilog · FPGA (Cyclone V) · RISC-V RV32I · Quartus · KiCad" },
+          { k: "Nätverk & Säkerhet", v: "ARP/mDNS · scapy · protokolldesign · X25519/ChaCha20 · Docker" },
+          { k: "Finansiell modellering", v: "Python · NumPy · SciPy · optionsprissättning · backtesting · Monte Carlo" },
+          { k: "Web", v: "TypeScript · React · Vite · Netlify" },
         ].map((s) => (
           <div key={s.k} className="rounded border border-rule p-4">
             <div className="text-xs font-bold uppercase tracking-wider text-accent-ink">{s.k}</div>
@@ -224,15 +229,17 @@ function Index() {
 
       <SectionHeader n="05" title="BAKGRUND" />
       <pre className="mt-4 whitespace-pre-wrap text-[13px] text-ink-muted">
-{`2025–       Civ.ing. Datateknik · LTH
-            algoritmer, systemarkitektur, hårdvara
-            Elektricitetsmekaniker · Försvarsmakten · Livgardet
-            B2B-försäljning mot Saab, Ericsson, Försvarsmakten
-            Internship · Noda Intelligent Systems`}
+{`2025–       Civ.ing. Datateknik · LTH — algoritmer, systemarkitektur, hårdvara
+2023–       Elektricitetsmekaniker · Försvarsmakten · Livgardet
+2025/2026   B2B-försäljning mot Saab, Ericsson, Försvarsmakten
+2025        Internship · Noda Intelligent Systems`}
       </pre>
 
       <footer className="mt-16 border-t border-rule pt-6 text-xs text-ink-faint">
-        <div>$ skapad med tanstack · live från github api · uppdaterad precis nu</div>
+        <div>
+          $ byggd med vite + tanstack · github-data hämtad{" "}
+          {snapshotFetchedAt ? snapshotFetchedAt.slice(0, 10) : "vid senaste bygget"}
+        </div>
       </footer>
     </main>
   );

@@ -7,6 +7,9 @@ import {
 // Inga API-anrop från besökarens webbläsare → ingen rate limit, fungerar utan JS-nät.
 import snapshot from "@/generated/github-data.json";
 
+// Datum då snapshoten hämtades — visas i sidfoten så sajten inte påstår "live".
+export const snapshotFetchedAt: string = (snapshot.fetchedAt as string) ?? "";
+
 export interface Project {
   id: string;
   title: string;

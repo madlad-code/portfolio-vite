@@ -76,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Civilingenjörsstudent i datateknik vid LTH. Projekt inom nätverk, kryptering, simulering, kvantfinans och elektronik.",
+          "Civilingenjörsstudent i datateknik vid LTH. Projekt inom nätverk, kryptering, simulering, elektronik och finansiell modellering.",
       },
       { name: "author", content: "Oscar Enghag" },
       { property: "og:title", content: "Oscar Enghag — Datateknik, LTH" },
