@@ -231,7 +231,6 @@ function Index() {
       <pre className="mt-4 whitespace-pre-wrap text-[13px] text-ink-muted">
 {`2025–       Civ.ing. Datateknik · LTH — algoritmer, systemarkitektur, hårdvara
 2023–       Elektricitetsmekaniker · Försvarsmakten · Livgardet
-2025/2026   B2B-försäljning mot Saab, Ericsson, Försvarsmakten
 2025        Internship · Noda Intelligent Systems`}
       </pre>
 
