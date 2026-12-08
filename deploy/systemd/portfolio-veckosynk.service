@@ -1,0 +1,18 @@
+# Startar en Netlify-build så att GitHub-datan på oscarenghag.netlify.app
+# hämtas på nytt. Se deploy/veckosynk.sh.
+#
+# Installera (user-unit, kräver `loginctl enable-linger $USER`):
+#   ln -sf "$PWD"/deploy/systemd/portfolio-veckosynk.* ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now portfolio-veckosynk.timer
+#
+# Logg: journalctl --user -u portfolio-veckosynk
+
+[Unit]
+Description=portfolio: veckovis Netlify-build för färsk GitHub-data
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/projects/portfolio-vite/deploy/veckosynk.sh

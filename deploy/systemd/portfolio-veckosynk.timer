@@ -1,0 +1,11 @@
+[Unit]
+Description=portfolio: Netlify-build varje söndag kl 20:00
+
+[Timer]
+OnCalendar=Sun *-*-* 20:00:00 Europe/Stockholm
+# Datorn var avstängd på söndagen? Kör så fort den är uppe igen.
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

@@ -76,14 +76,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Civilingenjörsstudent i datateknik vid LTH. Projekt inom nätverk, kryptering, simulering, elektronik och finansiell modellering.",
+          "Oscar Enghag läser datateknik vid LTH och arbetar med elektronik, inbyggda system och kvantitativ finans. Söker praktik sommaren 2027.",
       },
       { name: "author", content: "Oscar Enghag" },
       { property: "og:title", content: "Oscar Enghag — Datateknik, LTH" },
       {
         property: "og:description",
         content:
-          "Projekt inom nätverk, kryptering, simulering, kvantfinans och elektronik.",
+          "Elektronik, inbyggda system och kvantitativ finans. Söker praktik sommaren 2027.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://oscarenghag.netlify.app" },

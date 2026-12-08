@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Oscar Enghag — Civ.ing. Datateknik LTH. RISC-V & FPGA, nätverk & kryptering, simulering och elektronik.",
+          "Oscar Enghag läser datateknik vid LTH och arbetar med elektronik, inbyggda system och kvantitativ finans. Söker praktik sommaren 2027.",
       },
     ],
   }),
@@ -166,16 +166,21 @@ function Index() {
         <h1 className="text-2xl font-bold tracking-wider text-accent-ink">OSCAR ENGHAG</h1>
         <p className="mt-3 text-ink-muted">
           Civ.ing. Datateknik · LTH <span className="text-ink-faint">|</span>{" "}
-          RISC-V & FPGA <span className="text-ink-faint">|</span>{" "}
-          Nätverk & Kryptering <span className="text-ink-faint">|</span>{" "}
+          Elektronik & inbyggda system <span className="text-ink-faint">|</span>{" "}
+          Kvantitativ finans <span className="text-ink-faint">|</span>{" "}
           Lund, SE
         </p>
         <p className="mt-4 max-w-2xl text-[13px] text-ink-muted">
-          Jag studerar datateknik vid LTH och har bakgrund som elektricitetsmekaniker i
-          Försvarsmakten. Jag bygger helst saker som löser problem jag själv stött på:
-          en nätverksmonitor för hemma-LAN, krypterad filöverföring mellan egna enheter,
-          ett bevakningsverktyg för offentliga upphandlingar. Just nu: RISC-V och FPGA i
-          kurserna, elektronikdesign i KiCad, och en Raspberry Pi som får jobba dygnet runt.
+          Jag läser tredje året på civilingenjörsprogrammet i datateknik vid LTH. I somras
+          praktiserade jag på Gremlin Robotics i Stockholm och arbetade med kraftförsörjning
+          och elintegration: scheman i KiCad, komponentval, effektbudget, lödning och
+          felsökning på prototyper. Sommaren innan var jag på NODA Intelligent Systems och
+          byggde en realtidsdashboard och en AI-copilot för fjärrvärmedata. Före LTH var jag
+          elektricitetsmekaniker i Försvarsmakten. På fritiden bygger jag verktyg för problem
+          jag själv har, till exempel en nätverksmonitor för hemma-LAN, och prissätter optioner
+          med Black-Scholes och Monte Carlo. Jag har kommit tvåa två gånger på Lund AI
+          Societys hackathon och tävlingsprogrammerar varje vecka med Code@LTH. Inom finans
+          intresserar jag mig mest för kreditmarknaden. Jag söker praktik till sommaren 2027, helst i Stockholm.
         </p>
         <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-accent-ink items-center">
           {LINKS.map((l) => (
@@ -215,7 +220,7 @@ function Index() {
       <SectionHeader n="04" title="STACK" />
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {[
-          { k: "Hårdvara", v: "SystemVerilog · FPGA (Cyclone V) · RISC-V RV32I · Quartus · KiCad" },
+          { k: "Hårdvara", v: "SystemVerilog · FPGA (Cyclone V) · RISC-V RV32I · KiCad · kraftförsörjning (DC/DC, effektbudget) · lödning och mätning" },
           { k: "Nätverk & Säkerhet", v: "ARP/mDNS · scapy · protokolldesign · X25519/ChaCha20 · Docker" },
           { k: "Finansiell modellering", v: "Python · NumPy · SciPy · optionsprissättning · backtesting · Monte Carlo" },
           { k: "Web", v: "TypeScript · React · Vite · Netlify" },
@@ -229,9 +234,11 @@ function Index() {
 
       <SectionHeader n="05" title="BAKGRUND" />
       <pre className="mt-4 whitespace-pre-wrap text-[13px] text-ink-muted">
-{`2025–       Civ.ing. Datateknik · LTH — algoritmer, systemarkitektur, hårdvara
-2023–       Elektricitetsmekaniker · Försvarsmakten · Livgardet
-2025        Internship · Noda Intelligent Systems`}
+{`2024-       Civ.ing. Datateknik · LTH, år 3
+2026        Praktik · Gremlin Robotics, Stockholm · kraftförsörjning och elintegration
+2025        Praktik · NODA Intelligent Systems · realtidsdashboard och AI-copilot för fjärrvärmedata
+2023-2024   Elektricitetsmekaniker · Försvarsmakten
+2022-2023   VD · Full Koll UF · kontrollsystem, CAD och hårdvarumontering, nationell topp 10`}
       </pre>
 
       <footer className="mt-16 border-t border-rule pt-6 text-xs text-ink-faint">
